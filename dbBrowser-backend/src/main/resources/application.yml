@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dbBrowser
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+  datasource:
+    url: jdbc:h2:file:./data/dbbrowser;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+aes:
+  secret-key: U0VDUkVUX0tFWV9LRVlTX1dJTExfQkVfSElEREVOISE=
+
+app:
+  upload-dir: ${user.dir}/uploads
+  driver-dir: ${user.dir}/drivers
+  jwt:
+    secret: dbBrowserJwtSecretKeyFor2024ApplicationVeryLongAndSecureString
+    expiration-ms: 86400000
+  auth:
+    username: admin
+    password: admin
